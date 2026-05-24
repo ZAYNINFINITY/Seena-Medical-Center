@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seena Medical Center</title>
+  <style>
+    /* Basic Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #004d40, #00796b);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header, footer {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #e0f2f1;
+    }
+    header h1 img {
+      height: 60px;
+      width: auto;
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.7);
+      object-fit: contain;
+      background: white;
+      padding: 6px;
+      transition: transform 0.3s ease;
+    }
+    nav {
+      flex-grow: 1;
+      text-align: right;
+    }
+    nav a {
+      color: #b2dfdb;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+      cursor: pointer;
+    }
+    nav a.active {
+      color: #ffffff;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+    nav a:hover {
+      color: #e0f2f1;
+      text-decoration: underline;
+    }
+    main {
+      flex: 1;
+      padding: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+      background: url('https://images.unsplash.com/photo-1505751172876-fa1923c5c528?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+      background-size: cover;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    }
+    h1, h2, h3 {
+      margin-bottom: 1rem;
+    }
+    section {
+      margin-bottom: 3rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+    }
+    .specialties-container {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .specialty-box {
+      background: rgba(0,0,0,0.4);
+      padding: 1rem;
+      border-radius: 8px;
+      width: 45%;
+      min-width: 250px;
+      text-align: center;
+      box-shadow: 0 0 8px rgba(0,0,0,0.6);
+    }
+    .doctor-box {
+      background: rgba(0,0,0,0.4);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 8px rgba(0,0,0,0.6);
+    }
+    .service-box {
+      background: rgba(0,0,0,0.4);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 8px rgba(0,0,0,0.6);
+    }
+    button {
+      background-color: #00796b;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      color: white;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #004d40;
+    }
+    /* Why Choose Us Image */
+    #why-choose-us img {
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+      display: block;
+      margin: 0 auto;
+      transition: transform 0.3s ease;
+    }
+    #why-choose-us img:hover {
+      transform: scale(1.03);
+    }
+    /* Slider styles */
+    #slider {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      margin-bottom: 2rem;
+    }
+    #slider .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 300%;
+    }
+    #slider .slide {
+      width: 100%;
+      flex-shrink: 0;
+      padding: 1rem;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      text-align: center;
+    }
+    #slider .slide h3 {
+      margin-bottom: 1rem;
+    }
+    #slider .controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    #slider .controls button {
+      pointer-events: all;
+      background: rgba(0,0,0,0.3);
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.3s ease;
+    }
+    #slider .controls button:hover {
+      background: rgba(0,0,0,0.6);
+    }
+    /* Testimonials */
+    #testimonials {
+      background: rgba(0,0,0,0.4);
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+      margin-bottom: 2rem;
+    }
+    #testimonials h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    #testimonials .testimonial {
+      margin-bottom: 1rem;
+      font-style: italic;
+      text-align: center;
+    }
+    /* Location Map */
+    #location {
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+    }
+    #location iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+    }
+    /* Book Appointment */
+    #book-appointment {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    #book-appointment button {
+      font-size: 1.2rem;
+      padding: 1rem 2rem;
+    }
+    @media (max-width: 600px) {
+      .specialty-box {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><img src="assets/logo.jpg" alt="Seena Medical Center Logo" /> Seena Medical Center</h1>
+    <nav>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('specialties')">Specialties</a>
+      <a href="#" onclick="showSection('doctors')">Doctors</a>
+      <a href="#" onclick="showSection('services')">Services</a>
+    </nav>
+  </header>
+  <main>
+    <section id="home" class="content-section">
+      <h2>Welcome to Seena Medical Center</h2>
+      <p>Your health is our priority. We provide quality medical and surgical care.</p>
+      <button onclick="showSection('specialties')">Explore Specialties</button>
+
+      <section id="why-choose-us" style="margin-top: 2rem;">
+        <img src="assets/why choose us .png" alt="Why Choose Us" />
+      </section>
+
+      <section id="slider">
+        <div class="slides">
+          <div class="slide">
+            <h3>Quality Care</h3>
+            <p>We provide the highest quality medical and surgical care.</p>
+          </div>
+          <div class="slide">
+            <h3>Experienced Staff</h3>
+            <p>Our team consists of highly qualified and experienced professionals.</p>
+          </div>
+          <div class="slide">
+            <h3>Patient Focused</h3>
+            <p>We prioritize patient comfort and satisfaction in all our services.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="prev">&#10094;</button>
+          <button id="next">&#10095;</button>
+        </div>
+      </section>
+
+    <section id="book-appointment">
+      <form id="appointment-form" onsubmit="submitAppointment(event)">
+        <h3>Book an Appointment</h3>
+        <label for="name">Name:</label><br />
+        <input type="text" id="name" name="name" required /><br />
+        <label for="email">Email:</label><br />
+        <input type="email" id="email" name="email" required /><br />
+        <label for="phone">Phone:</label><br />
+        <input type="tel" id="phone" name="phone" required /><br />
+        <label for="date">Preferred Date:</label><br />
+        <input type="date" id="date" name="date" required /><br /><br />
+        <button type="submit">Submit</button>
+      </form>
+      <div id="appointment-message" style="margin-top: 1rem; color: #b2dfdb;"></div>
+    </section>
+    </section>
+    <section id="specialties" class="content-section" style="display:none;">
+      <h2>Specialties</h2>
+      <div class="specialties-container" id="specialties-container">
+        <!-- Specialties will be loaded here -->
+      </div>
+    </section>
+    <section id="doctors" class="content-section" style="display:none;">
+      <h2>Doctors</h2>
+      <div id="doctors-container">
+        <!-- Doctors will be loaded here -->
+      </div>
+    </section>
+    <section id="services" class="content-section" style="display:none;">
+      <h2>Services</h2>
+      <div id="services-container">
+        <!-- Services will be loaded here -->
+      </div>
+    </section>
+
+    <section id="testimonials" style="display:none;">
+      <h2>Testimonials</h2>
+      <div class="testimonial">"Excellent care and friendly staff!" - Patient A</div>
+      <div class="testimonial">"Highly recommend Seena Medical Center." - Patient B</div>
+      <div class="testimonial">"Professional and compassionate doctors." - Patient C</div>
+    </section>
+
+    <section id="location" style="display:none;">
+      <h2>Our Location</h2>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3443.1234567890123!2d72.934123456789!3d34.0023456789012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dce0f123456789%3A0x123456789abcdef!2sSeena%20Medical%20Center!5e0!3m2!1sen!2s!4v1234567890123" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+  </main>
+  <footer>
+    <p>© 2024 Seena Medical Center. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Placeholder data
+    const specialties = {
+      medical: [
+        { id: 1, name: "Cardiology" },
+        { id: 2, name: "Gastroenterology" }
+      ],
+      surgery: [
+        { id: 1, name: "Orthopedic Surgery" },
+        { id: 2, name: "Plastic Surgery" }
+      ]
+    };
+
+    const doctors = [
+      {
+        name: "Dr. Abdullah Zaib",
+        qualifications: "MBBS, FCPS",
+        title: "Consultant Medical Specialist",
+        experience: "Former Registrar, Ayub Medical Complex, Abbottabad",
+        timings: "Monday to Saturday, 4:00 PM – 8:00 PM",
+        specialties: [
+          "Heart diseases",
+          "Stomach and liver disorders",
+          "Diabetes and blood pressure",
+          "Jaundice",
+          "Urinary and bladder conditions"
+        ]
+      },
+      {
+        name: "Dr. Osama Rashid Qazi",
+        qualifications: "MBBS, FRSPH",
+        title: "Consultant Psychiatrist",
+        timings: "Thursday, 4:00 PM – 8:00 PM",
+        specialties: [
+          "Depression, anxiety, and stress",
+          "Irritability and mood swings",
+          "Sleep disorders and overthinking",
+          "Child behavioral issues",
+          "Anger and negative thoughts",
+          "Nervous weakness",
+          "Addiction recovery"
+        ]
+      },
+      {
+        name: "Dr. Mahim Shafiq",
+        qualifications: "BDS, RDS, FCPS",
+        title: "Endodontist – Specialist in Teeth, Gums, and Jaw Disorders",
+        timings: "Timings not specified",
+        services: [
+          "Root canal treatment",
+          "Tooth extraction & surgical extractions",
+          "Dental fillings",
+          "Laser whitening",
+          "Dental crowns",
+          "Scaling & polishing",
+          "Treatment of gum diseases"
+        ]
+      },
+      {
+        name: "Dr. Muhammad Rafeh Zafar",
+        qualifications: "BDS, RDS, MPH",
+        title: "Dental Surgeon",
+        timings: "Thursday & Friday, 5:00 PM – 8:00 PM",
+        location: "Opposite Total Petrol Pump, Main GT Road, Haripur",
+        services: [
+          "Dental consultations",
+          "Preventive oral care",
+          "Scaling & polishing",
+          "Extractions & fillings"
+        ]
+      },
+      {
+        name: "Dr. Asad Mehmood",
+        qualifications: "MBBS, RMP, MSPH",
+        title: "Aesthetic & Skincare Specialist",
+        timings: "Monday to Saturday, 5:00 PM – 8:00 PM",
+        specialties: [
+          "Acne, pigmentation, and facial marks",
+          "HydraFacial and skin rejuvenation",
+          "Laser hair removal",
+          "Skin rashes, fungal infections, and eczema",
+          "PRP for hair and face",
+          "Hair loss treatment"
+        ]
+      },
+      {
+        name: "Dr. Raziullah",
+        qualifications: "MBBS, FCPS",
+        title: "Orthopedic Surgeon",
+        timings: "Monday to Saturday, 3:00 PM – 7:00 PM",
+        specialties: [
+          "Joint and back pain",
+          "Fractures and trauma injuries",
+          "PRP for knee pain",
+          "Sports injuries",
+          "Arthritis",
+          "Congenital clubfoot",
+          "Bone fracture treatment"
+        ]
+      }
+    ];
+
+    const services = [
+      { id: 1, name: "General Consultation" },
+      { id: 2, name: "Emergency Care" },
+      { id: 3, name: "Surgical Procedures" }
+    ];
+
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll('.content-section');
+      sections.forEach(section => {
+        section.style.display = section.id === sectionId ? 'block' : 'none';
+      });
+      // Update active link
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach(link => {
+        if (link.textContent.toLowerCase() === sectionId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+      if (sectionId === 'specialties') {
+        loadSpecialties();
+      } else if (sectionId === 'doctors') {
+        loadDoctors();
+      } else if (sectionId === 'services') {
+        loadServices();
+      } else if (sectionId === 'testimonials') {
+        document.getElementById('testimonials').style.display = 'block';
+      } else if (sectionId === 'location') {
+        document.getElementById('location').style.display = 'block';
+      }
+    }
+
+    function loadSpecialties() {
+      const container = document.getElementById('specialties-container');
+      container.innerHTML = '';
+      ['medical', 'surgery'].forEach(category => {
+        const box = document.createElement('div');
+        box.className = 'specialty-box';
+        const title = document.createElement('h3');
+        title.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+        box.appendChild(title);
+        if (specialties[category].length === 0) {
+          const p = document.createElement('p');
+          p.textContent = 'No specialties added yet.';
+          box.appendChild(p);
+        } else {
+          const ul = document.createElement('ul');
+          specialties[category].forEach(spec => {
+            const li = document.createElement('li');
+            li.textContent = spec.name;
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        }
+        container.appendChild(box);
+      });
+    }
+
+    function loadDoctors() {
+      const container = document.getElementById('doctors-container');
+      container.innerHTML = '';
+      doctors.forEach(doctor => {
+        const box = document.createElement('div');
+        box.className = 'doctor-box';
+        const name = document.createElement('h3');
+        name.textContent = doctor.name;
+        box.appendChild(name);
+        const qualifications = document.createElement('p');
+        qualifications.textContent = doctor.qualifications;
+        qualifications.style.fontStyle = 'italic';
+        box.appendChild(qualifications);
+        const title = document.createElement('p');
+        title.textContent = doctor.title;
+        title.style.fontWeight = '600';
+        box.appendChild(title);
+        if (doctor.experience) {
+          const exp = document.createElement('p');
+          exp.textContent = doctor.experience;
+          box.appendChild(exp);
+        }
+        if (doctor.location) {
+          const loc = document.createElement('p');
+          loc.textContent = doctor.location;
+          box.appendChild(loc);
+        }
+        const timings = document.createElement('p');
+        timings.innerHTML = '<strong>Timings:</strong> ' + doctor.timings;
+        box.appendChild(timings);
+        if (doctor.specialties) {
+          const specTitle = document.createElement('p');
+          specTitle.textContent = 'Specialties:';
+          specTitle.style.fontWeight = '600';
+          box.appendChild(specTitle);
+          const ul = document.createElement('ul');
+          doctor.specialties.forEach(spec => {
+            const li = document.createElement('li');
+            li.textContent = spec;
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        }
+        if (doctor.services) {
+          const servTitle = document.createElement('p');
+          servTitle.textContent = 'Services:';
+          servTitle.style.fontWeight = '600';
+          box.appendChild(servTitle);
+          const ul = document.createElement('ul');
+          doctor.services.forEach(serv => {
+            const li = document.createElement('li');
+            li.textContent = serv;
+            ul.appendChild(li);
+          });
+          box.appendChild(ul);
+        }
+        container.appendChild(box);
+      });
+    }
+
+    function loadServices() {
+      const container = document.getElementById('services-container');
+      container.innerHTML = '';
+      if (services.length === 0) {
+        const p = document.createElement('p');
+        p.textContent = 'No services added yet.';
+        container.appendChild(p);
+      } else {
+        services.forEach(service => {
+          const box = document.createElement('div');
+          box.className = 'service-box';
+          box.textContent = service.name;
+          container.appendChild(box);
+        });
+      }
+    }
+
+    // Show home section by default
+    showSection('home');
+
+    // Slider functionality
+    const slides = document.querySelector('.slides');
+    const slideCount = slides ? slides.children.length : 0;
+    let currentIndex = 0;
+
+    function showSlide(index) {
+      if (!slides) return;
+      if (index < 0) index = slideCount - 1;
+      if (index >= slideCount) index = 0;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      currentIndex = index;
+    }
+
+    document.getElementById('prev')?.addEventListener('click', () => {
+      showSlide(currentIndex - 1);
+    });
+
+    document.getElementById('next')?.addEventListener('click', () => {
+      showSlide(currentIndex + 1);
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>
